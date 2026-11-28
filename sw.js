@@ -1,30 +1,30 @@
-const CACHE_NAME = "lab-app-v5";
+const CACHE_NAME = "lab-app-v6";
+const BASE = "/mobile-lab-mityana-ug";
 
 const urlsToCache = [
-  "/",
-  "/dashboard.html",
-  "/index.html",
-  "/inbox.html",
-  "/login.html",
-  "/register.html",
-  "/chat.html",
-  "/appointments.html",
-  "/cycle.html",
-  "/wallet.html",
-  "/profile.html",
-  "/terms.html",
-  "/faq.html",
-  "/articles.html",
-  "/referral.html",
-  "/reviews.html",
-  "/doctor-referral.html",
-  "/tests-guide.html",
-  "/my-receipts.html",
-  "/receipt.html",
-  "/offline.html",
-  "/manifest.json",
-  "/icon-192.png",
-  "/icon-512.png"
+  BASE + "/",
+  BASE + "/dashboard.html",
+  BASE + "/index.html",
+  BASE + "/inbox.html",
+  BASE + "/login.html",
+  BASE + "/register.html",
+  BASE + "/chat.html",
+  BASE + "/appointments.html",
+  BASE + "/cycle.html",
+  BASE + "/wallet.html",
+  BASE + "/profile.html",
+  BASE + "/terms.html",
+  BASE + "/faq.html",
+  BASE + "/articles.html",
+  BASE + "/referral.html",
+  BASE + "/reviews.html",
+  BASE + "/doctor-referral.html",
+  BASE + "/tests-guide.html",
+  BASE + "/my-receipts.html",
+  BASE + "/receipt.html",
+  BASE + "/offline.html",
+  BASE + "/manifest.json",
+  BASE + "/icon-192.png"
 ];
 
 // ── INSTALL ──
@@ -84,7 +84,7 @@ self.addEventListener("fetch", e => {
       }).catch(() => {
         // Offline fallback — serve dedicated offline page for navigation requests
         if (e.request.mode === "navigate") {
-          return caches.match("/offline.html");
+          return caches.match(BASE + "/offline.html");
         }
       });
     })
@@ -97,10 +97,10 @@ self.addEventListener("push", e => {
   e.waitUntil(
     self.registration.showNotification(data.title || "🧪 Mobile Lab Mityana", {
       body: data.body || "You have a new update.",
-      icon: "/icon-192.png",
-      badge: "/icon-192.png",
+      icon: BASE + "/icon-192.png",
+      badge: BASE + "/icon-192.png",
       vibrate: [200, 100, 200],
-      data: { url: data.url || "/dashboard.html" }
+      data: { url: data.url || BASE + "/dashboard.html" }
     })
   );
 });
@@ -108,7 +108,7 @@ self.addEventListener("push", e => {
 // ── NOTIFICATION CLICK ──
 self.addEventListener("notificationclick", e => {
   e.notification.close();
-  const target = e.notification.data?.url || "/dashboard.html";
+  const target = e.notification.data?.url || BASE + "/dashboard.html";
   e.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(clients => {
       for (const client of clients) {
