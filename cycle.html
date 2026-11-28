@@ -139,6 +139,11 @@ body{font-family:'Nunito',Arial,sans-serif;background:var(--bg);color:var(--dark
 .cal-day.luteal .day-num{color:#92400e;}
 .cal-day.luteal .day-lbl{background:#f59e0b;color:#fff;}
 
+/* Safe days — teal/green */
+.cal-day.safe{background:#f0fdfa;border-color:#99f6e4;}
+.cal-day.safe .day-num{color:#0f766e;}
+.cal-day.safe .day-lbl{background:#14b8a6;color:#fff;}
+
 /* Predicted period — dashed red */
 .cal-day.predicted{background:#fff1f2;border-color:rgba(239,68,68,0.3);border-style:dashed;}
 .cal-day.predicted .day-num{color:#f43f5e;}
@@ -387,6 +392,7 @@ select.settings-select:focus{border-color:var(--pink);}
       <div class="leg-item"><div class="leg-dot" style="background:#ef4444;">🩸</div>Period (bleeding days)</div>
       <div class="leg-item"><div class="leg-dot" style="background:#a855f7;">💜</div>Egg release day</div>
       <div class="leg-item"><div class="leg-dot" style="background:#22c55e;">🌱</div>Baby-making days</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#14b8a6;">✅</div>Safe days</div>
       <div class="leg-item"><div class="leg-dot" style="background:#3b82f6;">🌼</div>Body preparing</div>
       <div class="leg-item"><div class="leg-dot" style="background:#f59e0b;">🌙</div>Resting phase</div>
       <div class="leg-item"><div class="leg-dot" style="background:rgba(239,68,68,0.25);border:1.5px dashed #f43f5e;color:#f43f5e;font-size:9px;">~</div>Expected period</div>
@@ -725,6 +731,10 @@ function renderInsights(info){
   if(info.daysToNext<=3&&info.daysToNext>=0) cards.push({icon:"📅",bg:"rgba(219,39,119,0.1)",title:"Period coming soon",text:"Expected in "+info.daysToNext+" day(s). You may feel moody, bloated or get cramps — this is normal."});
   if(settings.goal==="conceive"&&info.daysToFert<=5&&info.daysToFert>=0) cards.push({icon:"👶",bg:"rgba(251,191,36,0.1)",title:"Best time to get pregnant",text:"You are in your baby-making days. This is the best time to try for a baby."});
   if(settings.goal==="avoid"&&info.daysToFert<=2&&info.daysToOvul>=-1) cards.push({icon:"⚠️",bg:"rgba(239,68,68,0.1)",title:"High risk days — be careful",text:"These are your fertile days. Use protection to avoid pregnancy."});
+  // Safe day card — only show for "avoid" goal
+  const isSafeDay = info.dayOfCycle > settings.periodLen && info.daysToFert > 3 && info.daysToOvul > 2 && info.daysToNext > 3;
+  const isLateSafe = info.daysToOvul < -6 && info.daysToNext > 3;
+  if((isSafeDay || isLateSafe) && settings.goal==="avoid") cards.push({icon:"✅",bg:"rgba(20,184,166,0.1)",title:"Safe day — low risk today",text:"Today is a safe day. The chance of getting pregnant is very low. Your egg release day is still "+Math.max(info.daysToFert,0)+" day(s) away."});
   if(!cards.length) cards.push({icon:"✨",bg:"rgba(219,39,119,0.08)",title:"Cycle day "+info.dayOfCycle,text:"You're in the "+info.phase.replace(/[^\w\s]/gi,"").trim()+" right now."});
   area.innerHTML=cards.map(c=>`<div class="insight-card"><div class="insight-icon" style="background:${c.bg}">${c.icon}</div><div><div class="insight-title">${c.title}</div><div class="insight-text">${c.text}</div></div></div>`).join("");
 }
@@ -802,7 +812,12 @@ function renderCalendar(){
         }
         else if(date.toDateString()===ovDate.toDateString()){type="ovulation";lbl="Egg Day";fg="#7c3aed";bg="#f5f3ff";}
         else if(date>=fertStart&&date<=fertEnd){type="fertile";lbl="Fertile";fg="#15803d";bg="#f0fdf4";}
+        // Safe days: early days (period just ended, far from fertile window)
+        else if(d<ovDay-7){type="safe";lbl="Safe";fg="#0f766e";bg="#f0fdfa";}
+        // Body preparing (between safe days and fertile window)
         else if(d<ovDay-5){type="follicular";lbl="Body Prep";fg="#1d4ed8";bg="#eff6ff";}
+        // Safe days: late resting phase (7+ days after egg release, period not imminent)
+        else if(d>ovDay+6&&settings.cycleLen-d>3){type="safe";lbl="Safe";fg="#0f766e";bg="#f0fdfa";}
         else{type="luteal";lbl="Rest";fg="#92400e";bg="#fffbeb";}
 
         typeMap[ds]={type,lbl,fg,bg};
@@ -868,6 +883,7 @@ function openDayModal(date,dateStr,info,hasLog){
     period:"You are on your period (monthly bleeding). This is normal. Rest well, drink warm water or tea, and eat foods like beans, meat, or greens to replace blood iron. Cramps and mood changes are common.",
     ovulation:"Your body released an egg today — this is your MOST fertile day. If you want to get pregnant, today is the best day. If you don't want a baby, use protection today.",
     fertile:"These are your baby-making days. The egg can be reached by sperm during this time. If you want a baby, now is the time to try. If not, use protection every day.",
+    safe:"✅ This is a SAFE day. The chance of getting pregnant today is very low. Your body is far from releasing an egg and your period just ended or is still far away. However, no method is 100% — if in doubt, use protection.",
     follicular:"Your body is quietly preparing to release an egg. Your energy and mood are usually good during these days. Good time to exercise or start new things.",
     luteal:"Your body is resting after releasing the egg. You may feel tired, bloated, moody, or have food cravings — this is very normal. Your period will come at the end of this phase.",
     predicted:"Your period is expected to start around this day. Get pads or tampons ready. You may start feeling cramps or mood changes a day or two before.",
@@ -875,7 +891,7 @@ function openDayModal(date,dateStr,info,hasLog){
 
   let html="";
   if(info){
-    const colors={period:"#ef4444",ovulation:"#a855f7",fertile:"#22c55e",follicular:"#3b82f6",luteal:"#f59e0b",predicted:"#f43f5e"};
+    const colors={period:"#ef4444",ovulation:"#a855f7",fertile:"#22c55e",safe:"#14b8a6",follicular:"#3b82f6",luteal:"#f59e0b",predicted:"#f43f5e"};
     const col=colors[info.type]||"#64748b";
     html+=`<div class="day-detail-phase" style="background:${col}20;color:${col};">${info.lbl}</div>`;
     html+=`<div class="day-detail-explain">${phaseExplain[info.type]||""}</div>`;
