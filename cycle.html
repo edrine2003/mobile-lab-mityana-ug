@@ -241,6 +241,43 @@ select.settings-select:focus{border-color:var(--pink);}
 /* TOAST */
 .toast{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);background:var(--dark);color:#fff;padding:12px 22px;border-radius:999px;font-size:13px;font-weight:700;z-index:300;opacity:0;transition:all 0.3s;white-space:nowrap;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* PHASE BANNER */
+.phase-banner{border-radius:20px;padding:14px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);position:relative;overflow:hidden;}
+.phase-banner::before{content:'';position:absolute;right:-20px;top:-20px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,0.12);}
+.phase-banner-icon{font-size:28px;flex-shrink:0;}
+.phase-banner-body{flex:1;}
+.phase-banner-title{font-size:14px;font-weight:900;color:#fff;margin-bottom:2px;}
+.phase-banner-sub{font-size:12px;font-weight:700;color:rgba(255,255,255,0.85);}
+.phase-banner-badge{background:rgba(255,255,255,0.22);color:#fff;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:900;white-space:nowrap;flex-shrink:0;}
+
+/* EVENT PILLS ROW */
+.events-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none;}
+.events-scroll::-webkit-scrollbar{display:none;}
+.event-pill{flex-shrink:0;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 3px 12px rgba(0,0,0,0.07);border:1.5px solid rgba(219,39,119,0.1);min-width:120px;text-align:center;cursor:pointer;transition:transform 0.15s;}
+.event-pill:hover{transform:translateY(-2px);}
+.event-pill-icon{font-size:22px;margin-bottom:4px;}
+.event-pill-title{font-size:11px;font-weight:900;color:var(--dark);margin-bottom:2px;}
+.event-pill-days{font-size:18px;font-weight:900;}
+.event-pill-lbl{font-size:10px;font-weight:700;color:var(--muted);}
+
+/* NOTIF PERMISSION BANNER */
+.notif-banner{background:linear-gradient(135deg,#0ea5e9,#14b8a6);border-radius:18px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:0 4px 16px rgba(14,165,233,0.25);}
+.notif-banner-text{flex:1;}
+.notif-banner h4{font-size:13px;font-weight:900;color:#fff;margin-bottom:2px;}
+.notif-banner p{font-size:11px;font-weight:700;color:rgba(255,255,255,0.85);}
+.notif-banner-btn{background:rgba(255,255,255,0.22);color:#fff;border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:900;cursor:pointer;font-family:'Nunito',Arial,sans-serif;white-space:nowrap;}
+
+/* NOTIF HISTORY PANEL */
+.notif-panel{background:#fff;border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,0.06);border:1px solid var(--border);}
+.notif-panel-title{font-size:13px;font-weight:900;color:var(--dark);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+.notif-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid rgba(219,39,119,0.07);}
+.notif-item:last-child{border-bottom:none;}
+.notif-item-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.notif-item-body{flex:1;}
+.notif-item-title{font-size:12px;font-weight:800;color:var(--dark);}
+.notif-item-sub{font-size:11px;font-weight:600;color:var(--muted);margin-top:1px;}
+.notif-item-time{font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -257,6 +294,30 @@ select.settings-select:focus{border-color:var(--pink);}
 
 <!-- HOME PAGE -->
 <div class="page active" id="page-home">
+
+  <!-- NOTIFICATION PERMISSION BANNER -->
+  <div class="notif-banner" id="notifPermBanner" style="display:none;" onclick="requestNotifPermission()">
+    <div style="font-size:28px;">🔔</div>
+    <div class="notif-banner-text">
+      <h4>Enable Cycle Reminders</h4>
+      <p>Get alerts before your period, fertile window & ovulation</p>
+    </div>
+    <button class="notif-banner-btn">Enable</button>
+  </div>
+
+  <!-- PHASE BANNER -->
+  <div class="phase-banner" id="phaseBanner" style="display:none;">
+    <div class="phase-banner-icon" id="phaseBannerIcon">🌸</div>
+    <div class="phase-banner-body">
+      <div class="phase-banner-title" id="phaseBannerTitle">Loading...</div>
+      <div class="phase-banner-sub" id="phaseBannerSub"></div>
+    </div>
+    <div class="phase-banner-badge" id="phaseBannerBadge"></div>
+  </div>
+
+  <!-- UPCOMING EVENTS PILLS -->
+  <div class="events-scroll" id="eventPills" style="display:none;"></div>
+
   <div class="ring-section">
     <div class="ring-phase" id="ringPhase">Loading...</div>
     <div class="ring-wrap">
@@ -288,6 +349,16 @@ select.settings-select:focus{border-color:var(--pink);}
 
   <button class="log-btn" onclick="logPeriodToday()">🩸 Period Started Today</button>
   <button class="log-btn secondary" onclick="showPage('log')">📝 Log Symptoms & Mood</button>
+
+  <!-- NOTIFICATION HISTORY -->
+  <div class="notif-panel" id="notifHistoryPanel" style="display:none;">
+    <div class="notif-panel-title">
+      <span>🔔 Recent Reminders</span>
+      <span style="font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;" onclick="clearNotifHistory()">Clear</span>
+    </div>
+    <div id="notifHistoryList"></div>
+  </div>
+
   <div id="insightsArea"></div>
 </div>
 
@@ -619,6 +690,8 @@ function refreshHome(){
     document.getElementById("ringDay").innerText="—";
     ["statPeriodIn","statFertileIn","statOvulIn"].forEach(id=>document.getElementById(id).innerText="—");
     document.getElementById("insightsArea").innerHTML="";
+    document.getElementById("phaseBanner").style.display="none";
+    document.getElementById("eventPills").style.display="none";
     return;
   }
   const C=2*Math.PI*81;
@@ -638,6 +711,9 @@ function refreshHome(){
   document.getElementById("statFertileIn").innerText=info.daysToFert<0?"Now":info.daysToFert===0?"Today":info.daysToFert+"d";
   document.getElementById("statOvulIn").innerText=info.daysToOvul<0?"Past":info.daysToOvul===0?"Today":info.daysToOvul+"d";
   renderInsights(info);
+  renderPhaseBanner(info);
+  renderEventPills(info);
+  scheduleNotifications();
 }
 
 function renderInsights(info){
@@ -924,7 +1000,252 @@ function resetAllData(){
 
 function showToast(msg){const t=document.getElementById("toast");t.innerText=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500);}
 
-window.onload=()=>{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission();};
+// ══════════════════════════════════════════
+// NOTIFICATION ENGINE
+// ══════════════════════════════════════════
+
+// ── 1. REQUEST PERMISSION ──
+async function requestNotifPermission(){
+  if(!("Notification" in window)) return showToast("Notifications not supported on this device");
+  const result = await Notification.requestPermission();
+  document.getElementById("notifPermBanner").style.display = "none";
+  if(result === "granted"){
+    showToast("🔔 Reminders enabled!");
+    scheduleNotifications();
+    logNotifHistory("🔔 Reminders enabled","You'll now get cycle alerts","#22c55e");
+  } else {
+    showToast("Notifications blocked. Enable in browser settings.");
+  }
+}
+
+// ── 2. FIRE A NOTIFICATION ──
+function fireNotif(title, body, tag){
+  if(!("Notification" in window) || Notification.permission !== "granted") return;
+  // Use service worker if available for better mobile support
+  if(navigator.serviceWorker && navigator.serviceWorker.controller){
+    navigator.serviceWorker.ready.then(reg=>{
+      reg.showNotification(title,{
+        body, tag, icon:"icon-192.png", badge:"icon-192.png",
+        vibrate:[200,100,200], renotify:true,
+        data:{ url: "cycle.html" }
+      });
+    });
+  } else {
+    new Notification(title,{ body, tag, icon:"icon-192.png" });
+  }
+  logNotifHistory(title, body, "#db2777");
+}
+
+// ── 3. SCHEDULE ALL SMART NOTIFICATIONS ──
+function scheduleNotifications(){
+  if(!lastPeriodDate) return;
+  if(!("Notification" in window) || Notification.permission !== "granted") return;
+
+  const info = getCycleInfo();
+  if(!info) return;
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  const todayStr = today.toISOString().split("T")[0];
+  const lastFired = JSON.parse(localStorage.getItem("notif_fired")||"{}");
+
+  // Helper — fire once per day per tag
+  function maybeFireOnce(tag, title, body){
+    const key = tag + "_" + todayStr;
+    if(lastFired[key]) return;
+    lastFired[key] = true;
+    localStorage.setItem("notif_fired", JSON.stringify(lastFired));
+    // Small delay so it feels like a real push
+    const delay = Math.floor(Math.random() * 3000) + 1000;
+    setTimeout(()=>fireNotif(title, body, tag), delay);
+  }
+
+  const d = info.daysToNext;
+  const dOv = info.daysToOvul;
+  const dFert = info.daysToFert;
+  const goal = settings.goal;
+
+  // ── PERIOD REMINDERS ──
+  if(d === 3)  maybeFireOnce("period_3d","🩸 Period in 3 Days","Your period is expected in 3 days. Stock up on pads or tampons.");
+  if(d === 2)  maybeFireOnce("period_2d","🩸 Period in 2 Days","Your period is coming in 2 days. Watch for cramps or mood changes.");
+  if(d === 1)  maybeFireOnce("period_1d","🩸 Period Tomorrow!","Your period is expected tomorrow. Be prepared and rest well.");
+  if(d === 0)  maybeFireOnce("period_today","🩸 Period Expected Today","Your period may start today. Log it when it begins.");
+  if(info.dayOfCycle === 1) maybeFireOnce("period_start","🩸 Period Day 1","Logged: Period started today. Rest, stay hydrated, eat iron-rich foods.");
+
+  // ── OVULATION REMINDERS ──
+  if(dOv === 2) maybeFireOnce("ovul_2d","💜 Ovulation in 2 Days","Your most fertile day is approaching in 2 days.");
+  if(dOv === 1) maybeFireOnce("ovul_1d","💜 Ovulation Tomorrow!",goal==="conceive"?"Tomorrow is your best day to conceive — be ready!":"Ovulation is tomorrow. High fertility day ahead.");
+  if(dOv === 0) maybeFireOnce("ovul_today","💜 Ovulation Day Today!",goal==="conceive"?"Today is your PEAK fertility day — best chance to conceive!":goal==="avoid"?"⚠️ High risk day — use protection today!":"You are ovulating today. Peak fertility.");
+
+  // ── FERTILE WINDOW ──
+  if(dFert === 1) maybeFireOnce("fert_1d","🌱 Fertile Window Starts Tomorrow","Your fertile window begins tomorrow. "+( goal==="conceive"?"Great time to try.":goal==="avoid"?"Use protection for the next 7 days.":"Be aware of your fertility."));
+  if(dFert === 0) maybeFireOnce("fert_today","🌱 Fertile Window Starts Today","Your fertile window is now open. "+(goal==="conceive"?"Best days to conceive start now!":goal==="avoid"?"⚠️ Use protection — you are fertile.":"You are in your fertile window."));
+
+  // ── LUTEAL / PMS ──
+  if(d === 7)  maybeFireOnce("pms_7d","🌙 PMS Watch – 7 Days to Period","You're entering the luteal phase. Watch for mood swings, bloating, or cravings.");
+  if(d === 5)  maybeFireOnce("pms_5d","🌙 PMS Alert","Period in 5 days. Cramps or mood swings may begin soon. Eat well and exercise lightly.");
+
+  // ── LOGGING REMINDER (if no log today) ──
+  const hasLoggedToday = logs[todayStr] && (logs[todayStr].mood || logs[todayStr].flow || (logs[todayStr].symptoms && logs[todayStr].symptoms.length));
+  if(!hasLoggedToday){
+    // Fire reminder only if past 10am
+    const hour = new Date().getHours();
+    if(hour >= 10) maybeFireOnce("log_reminder","📝 Log Your Day","Don't forget to log your mood and symptoms today in the Cycle Tracker.");
+  }
+}
+
+// ── 4. PHASE BANNER ──
+function renderPhaseBanner(info){
+  const banner = document.getElementById("phaseBanner");
+  const icon = document.getElementById("phaseBannerIcon");
+  const title = document.getElementById("phaseBannerTitle");
+  const sub = document.getElementById("phaseBannerSub");
+  const badge = document.getElementById("phaseBannerBadge");
+
+  if(!info){ banner.style.display="none"; return; }
+
+  const configs = {
+    "🩸 Menstrual Phase":   { bg:"linear-gradient(135deg,#ef4444,#f97316)", icon:"🩸", badge:"Day "+info.dayOfCycle, sub:"Rest · Stay hydrated · Iron-rich foods" },
+    "🌼 Follicular Phase":  { bg:"linear-gradient(135deg,#3b82f6,#06b6d4)", icon:"🌼", badge:"Day "+info.dayOfCycle, sub:"Energy rising · Great for new activities" },
+    "🌱 Fertile Window":    { bg:"linear-gradient(135deg,#22c55e,#10b981)", icon:"🌱", badge:"Fertile Now", sub: settings.goal==="conceive"?"Best days to conceive!":settings.goal==="avoid"?"⚠️ Use protection":"High fertility window" },
+    "💜 Ovulation Day":     { bg:"linear-gradient(135deg,#a855f7,#ec4899)", icon:"💜", badge:"Peak Day!", sub: settings.goal==="conceive"?"Your BEST day to conceive!":settings.goal==="avoid"?"⚠️ Highest risk — use protection":"Peak fertility today" },
+    "🌙 Luteal Phase":      { bg:"linear-gradient(135deg,#f59e0b,#f97316)", icon:"🌙", badge:"Day "+info.dayOfCycle, sub:"Period in "+info.daysToNext+" days · Watch for PMS" },
+  };
+
+  const cfg = configs[info.phase] || { bg:"linear-gradient(135deg,var(--pink),var(--pink2))", icon:"🌸", badge:"Day "+info.dayOfCycle, sub:"Tracking your cycle" };
+
+  banner.style.background = cfg.bg;
+  banner.style.display = "flex";
+  icon.innerText = cfg.icon;
+  title.innerText = info.phase.replace(/[^\w\s]/gi,"").trim();
+  sub.innerText = cfg.sub;
+  badge.innerText = cfg.badge;
+}
+
+// ── 5. EVENT PILLS ──
+function renderEventPills(info){
+  const container = document.getElementById("eventPills");
+  if(!info){ container.style.display="none"; return; }
+  container.style.display="flex";
+
+  const events = [];
+
+  // Period
+  if(info.daysToNext >= 0){
+    events.push({
+      icon:"🩸", title:"Next Period",
+      days: info.daysToNext === 0 ? "Today" : info.daysToNext+"d",
+      color:"#ef4444", bg:"rgba(239,68,68,0.08)"
+    });
+  }
+
+  // Fertile window
+  if(info.daysToFert >= 0){
+    events.push({
+      icon:"🌱", title:"Fertile Window",
+      days: info.daysToFert === 0 ? "Now" : info.daysToFert+"d",
+      color:"#22c55e", bg:"rgba(34,197,94,0.08)"
+    });
+  } else {
+    // Already in fertile window
+    const fertEnd = new Date(info.fertEnd);
+    const today = new Date(); today.setHours(0,0,0,0);
+    const daysLeft = Math.floor((fertEnd - today)/86400000);
+    if(daysLeft >= 0){
+      events.push({
+        icon:"🌱", title:"Fertile Window",
+        days: daysLeft === 0 ? "Last day" : daysLeft+"d left",
+        color:"#22c55e", bg:"rgba(34,197,94,0.08)"
+      });
+    }
+  }
+
+  // Ovulation
+  if(info.daysToOvul >= 0){
+    events.push({
+      icon:"💜", title:"Ovulation",
+      days: info.daysToOvul === 0 ? "Today!" : info.daysToOvul+"d",
+      color:"#a855f7", bg:"rgba(168,85,247,0.08)"
+    });
+  }
+
+  // Cycle day pill
+  events.push({
+    icon:"📅", title:"Cycle Day",
+    days: info.dayOfCycle+"/"+settings.cycleLen,
+    color:"#db2777", bg:"rgba(219,39,119,0.07)"
+  });
+
+  container.innerHTML = events.map(e=>`
+    <div class="event-pill" style="border-color:${e.color}20;background:${e.bg};" onclick="showPage('calendar')">
+      <div class="event-pill-icon">${e.icon}</div>
+      <div class="event-pill-title">${e.title}</div>
+      <div class="event-pill-days" style="color:${e.color};">${e.days}</div>
+      <div class="event-pill-lbl">${e.days==="Today"||e.days==="Now"||e.days==="Today!"?"":"away"}</div>
+    </div>`).join("");
+}
+
+// ── 6. NOTIFICATION HISTORY ──
+function logNotifHistory(title, sub, color){
+  const history = JSON.parse(localStorage.getItem("notif_history")||"[]");
+  history.unshift({ title, sub, color, time: Date.now() });
+  if(history.length > 20) history.splice(20);
+  localStorage.setItem("notif_history", JSON.stringify(history));
+  renderNotifHistory();
+}
+
+function renderNotifHistory(){
+  const history = JSON.parse(localStorage.getItem("notif_history")||"[]");
+  const panel = document.getElementById("notifHistoryPanel");
+  const list = document.getElementById("notifHistoryList");
+  if(!history.length){ panel.style.display="none"; return; }
+  panel.style.display="block";
+  list.innerHTML = history.slice(0,5).map(n=>{
+    const ago = getTimeAgo(n.time);
+    return `<div class="notif-item">
+      <div class="notif-item-dot" style="background:${n.color||"#db2777"};"></div>
+      <div class="notif-item-body">
+        <div class="notif-item-title">${n.title}</div>
+        <div class="notif-item-sub">${n.sub}</div>
+      </div>
+      <div class="notif-item-time">${ago}</div>
+    </div>`;
+  }).join("");
+}
+
+function clearNotifHistory(){
+  localStorage.removeItem("notif_history");
+  document.getElementById("notifHistoryPanel").style.display="none";
+}
+
+function getTimeAgo(ts){
+  const diff = Date.now() - ts;
+  const mins = Math.floor(diff/60000);
+  const hours = Math.floor(diff/3600000);
+  const days = Math.floor(diff/86400000);
+  if(mins < 1) return "just now";
+  if(mins < 60) return mins+"m ago";
+  if(hours < 24) return hours+"h ago";
+  return days+"d ago";
+}
+
+// ── 7. CHECK NOTIF PERMISSION BANNER ──
+function checkNotifBanner(){
+  if(!("Notification" in window)) return;
+  const banner = document.getElementById("notifPermBanner");
+  if(Notification.permission === "default"){
+    banner.style.display = "flex";
+  } else {
+    banner.style.display = "none";
+  }
+}
+
+// ── BOOT ──
+window.onload = () => {
+  checkNotifBanner();
+  renderNotifHistory();
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+};
+
 </script>
 </body>
 </html>
