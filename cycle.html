@@ -384,14 +384,14 @@ select.settings-select:focus{border-color:var(--pink);}
   <div class="cal-legend">
     <div class="legend-title">📖 What each colour means</div>
     <div class="legend-grid">
-      <div class="leg-item"><div class="leg-dot" style="background:#ef4444;">🩸</div>Period days</div>
-      <div class="leg-item"><div class="leg-dot" style="background:#a855f7;">💜</div>Ovulation day</div>
-      <div class="leg-item"><div class="leg-dot" style="background:#22c55e;">🌱</div>Fertile window</div>
-      <div class="leg-item"><div class="leg-dot" style="background:#3b82f6;">🌼</div>Follicular phase</div>
-      <div class="leg-item"><div class="leg-dot" style="background:#f59e0b;">🌙</div>Luteal phase</div>
-      <div class="leg-item"><div class="leg-dot" style="background:rgba(239,68,68,0.25);border:1.5px dashed #f43f5e;color:#f43f5e;font-size:9px;">~</div>Predicted period</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#ef4444;">🩸</div>Period (bleeding days)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#a855f7;">💜</div>Egg release day</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#22c55e;">🌱</div>Baby-making days</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#3b82f6;">🌼</div>Body preparing</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#f59e0b;">🌙</div>Resting phase</div>
+      <div class="leg-item"><div class="leg-dot" style="background:rgba(239,68,68,0.25);border:1.5px dashed #f43f5e;color:#f43f5e;font-size:9px;">~</div>Expected period</div>
       <div class="leg-item"><div class="leg-dot" style="background:#fff;border:2px solid #db2777;"></div>Today</div>
-      <div class="leg-item"><div class="leg-dot" style="background:#fce7f3;color:#db2777;font-size:9px;">•</div>Diary logged</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#fce7f3;color:#db2777;font-size:9px;">•</div>You logged this day</div>
     </div>
   </div>
   <div class="future-cycles" id="futureCycles"></div>
@@ -432,10 +432,10 @@ select.settings-select:focus{border-color:var(--pink);}
   <div class="analytics-hero">
     <h2 style="font-size:17px;font-weight:900;margin-bottom:14px;">📊 Your Cycle Insights</h2>
     <div class="analytics-grid">
-      <div class="a-stat"><div class="a-stat-val" id="aAvgCycle">—</div><div class="a-stat-lbl">Avg Cycle</div></div>
-      <div class="a-stat"><div class="a-stat-val" id="aAvgPeriod">—</div><div class="a-stat-lbl">Avg Period</div></div>
-      <div class="a-stat"><div class="a-stat-val" id="aShortest">—</div><div class="a-stat-lbl">Shortest</div></div>
-      <div class="a-stat"><div class="a-stat-val" id="aLongest">—</div><div class="a-stat-lbl">Longest</div></div>
+      <div class="a-stat"><div class="a-stat-val" id="aAvgCycle">—</div><div class="a-stat-lbl">Avg Cycle Length</div></div>
+      <div class="a-stat"><div class="a-stat-val" id="aAvgPeriod">—</div><div class="a-stat-lbl">Avg Bleeding Days</div></div>
+      <div class="a-stat"><div class="a-stat-val" id="aShortest">—</div><div class="a-stat-lbl">Shortest Cycle</div></div>
+      <div class="a-stat"><div class="a-stat-val" id="aLongest">—</div><div class="a-stat-lbl">Longest Cycle</div></div>
     </div>
   </div>
   <div class="section-title">📅 Cycle History</div>
@@ -447,8 +447,8 @@ select.settings-select:focus{border-color:var(--pink);}
   <div class="section-title">⚙️ Cycle Settings</div>
   <div class="settings-item"><div class="settings-item-left"><span class="settings-icon">📏</span><div><div class="settings-label">Cycle Length</div><div class="settings-sub">Days between periods</div></div></div><select class="settings-select" id="setCycleLen" onchange="saveSettings()"><option value="21">21</option><option value="24">24</option><option value="26">26</option><option value="28" selected>28</option><option value="30">30</option><option value="32">32</option><option value="35">35</option></select></div>
   <div class="settings-item"><div class="settings-item-left"><span class="settings-icon">🩸</span><div><div class="settings-label">Period Duration</div><div class="settings-sub">How many days it lasts</div></div></div><select class="settings-select" id="setPeriodLen" onchange="saveSettings()"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
-  <div class="settings-item"><div class="settings-item-left"><span class="settings-icon">🎯</span><div><div class="settings-label">Goal</div><div class="settings-sub">What are you tracking for?</div></div></div><select class="settings-select" id="setGoal" onchange="saveSettings()"><option value="track">Track cycle</option><option value="conceive">Get pregnant</option><option value="avoid">Avoid pregnancy</option></select></div>
-  <div class="settings-item"><div class="settings-item-left"><span class="settings-icon">🔄</span><div><div class="settings-label">Cycle Type</div><div class="settings-sub">Regular or irregular?</div></div></div><select class="settings-select" id="setCycleType" onchange="saveSettings()"><option value="regular">Regular</option><option value="irregular">Irregular</option></select></div>
+  <div class="settings-item"><div class="settings-item-left"><span class="settings-icon">🎯</span><div><div class="settings-label">My Goal</div><div class="settings-sub">What are you tracking for?</div></div></div><select class="settings-select" id="setGoal" onchange="saveSettings()"><option value="track">Just track my cycle</option><option value="conceive">I want to get pregnant</option><option value="avoid">I want to avoid pregnancy</option></select></div>
+  <div class="settings-item"><div class="settings-item-left"><span class="settings-icon">🔄</span><div><div class="settings-label">My Cycle Type</div><div class="settings-sub">Is your period regular each month?</div></div></div><select class="settings-select" id="setCycleType" onchange="saveSettings()"><option value="regular">Regular (same time each month)</option><option value="irregular">Irregular (changes each month)</option></select></div>
   <div class="section-title">🔗 Quick Links</div>
   <div class="settings-item" onclick="location.href='index.html'" style="cursor:pointer;"><div class="settings-item-left"><span class="settings-icon">🧪</span><div><div class="settings-label">Order Lab Tests</div><div class="settings-sub">Mobile Lab – Mityana</div></div></div><span style="color:var(--muted);">›</span></div>
   <div class="settings-item" onclick="location.href='chat.html'" style="cursor:pointer;"><div class="settings-item-left"><span class="settings-icon">💬</span><div><div class="settings-label">Chat with Doctor</div><div class="settings-sub">Ask health questions</div></div></div><span style="color:var(--muted);">›</span></div>
@@ -472,8 +472,8 @@ select.settings-select:focus{border-color:var(--pink);}
     <h3>🌸 Set Up Your Cycle</h3>
     <label>Cycle Type</label>
     <select id="setupCycleType" onchange="toggleSetupCycleLen()">
-      <option value="regular">Regular (predictable cycle)</option>
-      <option value="irregular">Irregular (varies each month)</option>
+      <option value="regular">Regular — my period comes around the same time each month</option>
+      <option value="irregular">Irregular — my period changes from month to month</option>
     </select>
     <div id="setupRegularWrap">
       <label>First day of your last period</label>
@@ -674,11 +674,11 @@ function getCycleInfo(){
   const daysToOvul=Math.floor((ovDate-today)/86400000);
   const daysToFert=Math.floor((fertStart-today)/86400000);
   let phase,phaseColor;
-  if(dayOfCycle<=settings.periodLen){phase="🩸 Menstrual Phase";phaseColor="#ef4444";}
-  else if(today.toDateString()===ovDate.toDateString()){phase="💜 Ovulation Day";phaseColor="#a855f7";}
-  else if(today>=fertStart&&today<=fertEnd){phase="🌱 Fertile Window";phaseColor="#22c55e";}
-  else if(dayOfCycle<ovDay-5){phase="🌼 Follicular Phase";phaseColor="#3b82f6";}
-  else{phase="🌙 Luteal Phase";phaseColor="#f59e0b";}
+  if(dayOfCycle<=settings.periodLen){phase="🩸 Period Days";phaseColor="#ef4444";}
+  else if(today.toDateString()===ovDate.toDateString()){phase="💜 Egg Release Day";phaseColor="#a855f7";}
+  else if(today>=fertStart&&today<=fertEnd){phase="🌱 Baby-Making Days";phaseColor="#22c55e";}
+  else if(dayOfCycle<ovDay-5){phase="🌼 Body Preparing";phaseColor="#3b82f6";}
+  else{phase="🌙 Resting Phase";phaseColor="#f59e0b";}
   return{cycleStart,dayOfCycle,ovDate,fertStart,fertEnd,nextPeriod,daysToNext,daysToOvul,daysToFert,phase,phaseColor};
 }
 
@@ -719,13 +719,13 @@ function refreshHome(){
 function renderInsights(info){
   const area=document.getElementById("insightsArea");
   const cards=[];
-  if(info.dayOfCycle<=settings.periodLen) cards.push({icon:"🩸",bg:"rgba(239,68,68,0.1)",title:"You're on your period",text:"Day "+info.dayOfCycle+" of your period. Rest, drink warm water, eat iron-rich foods."});
-  if(info.daysToOvul>=0&&info.daysToOvul<=2) cards.push({icon:"💜",bg:"rgba(168,85,247,0.1)",title:"Ovulation very close",text:info.daysToOvul===0?"Today is ovulation day — peak fertility!":"Ovulation in "+info.daysToOvul+" day(s)."});
-  if(info.daysToFert>=0&&info.daysToFert<=3&&info.daysToOvul>2) cards.push({icon:"🌱",bg:"rgba(34,197,94,0.1)",title:"Fertile window approaching",text:"Fertile window starts in "+info.daysToFert+" day(s)."});
-  if(info.daysToNext<=3&&info.daysToNext>=0) cards.push({icon:"📅",bg:"rgba(219,39,119,0.1)",title:"Period coming soon",text:"Expected in "+info.daysToNext+" day(s). Watch for PMS symptoms."});
-  if(settings.goal==="conceive"&&info.daysToFert<=5&&info.daysToFert>=0) cards.push({icon:"👶",bg:"rgba(251,191,36,0.1)",title:"Best time to conceive",text:"You are in your fertile window. Best time to try."});
-  if(settings.goal==="avoid"&&info.daysToFert<=2&&info.daysToOvul>=-1) cards.push({icon:"⚠️",bg:"rgba(239,68,68,0.1)",title:"High risk days",text:"Fertile window active. Use protection."});
-  if(!cards.length) cards.push({icon:"✨",bg:"rgba(219,39,119,0.08)",title:"Cycle day "+info.dayOfCycle,text:"You're in the "+info.phase.replace(/[^\w\s]/gi,"").trim()+" phase."});
+  if(info.dayOfCycle<=settings.periodLen) cards.push({icon:"🩸",bg:"rgba(239,68,68,0.1)",title:"You're on your period",text:"Day "+info.dayOfCycle+" of your period. Rest, drink warm water, eat iron-rich foods like beans and meat."});
+  if(info.daysToOvul>=0&&info.daysToOvul<=2) cards.push({icon:"💜",bg:"rgba(168,85,247,0.1)",title:"Egg release day is very close",text:info.daysToOvul===0?"Today is your egg release day — this is your most fertile day!":"Egg release day in "+info.daysToOvul+" day(s). Your body is getting ready."});
+  if(info.daysToFert>=0&&info.daysToFert<=3&&info.daysToOvul>2) cards.push({icon:"🌱",bg:"rgba(34,197,94,0.1)",title:"Baby-making days coming soon",text:"Your best days to get pregnant start in "+info.daysToFert+" day(s)."});
+  if(info.daysToNext<=3&&info.daysToNext>=0) cards.push({icon:"📅",bg:"rgba(219,39,119,0.1)",title:"Period coming soon",text:"Expected in "+info.daysToNext+" day(s). You may feel moody, bloated or get cramps — this is normal."});
+  if(settings.goal==="conceive"&&info.daysToFert<=5&&info.daysToFert>=0) cards.push({icon:"👶",bg:"rgba(251,191,36,0.1)",title:"Best time to get pregnant",text:"You are in your baby-making days. This is the best time to try for a baby."});
+  if(settings.goal==="avoid"&&info.daysToFert<=2&&info.daysToOvul>=-1) cards.push({icon:"⚠️",bg:"rgba(239,68,68,0.1)",title:"High risk days — be careful",text:"These are your fertile days. Use protection to avoid pregnancy."});
+  if(!cards.length) cards.push({icon:"✨",bg:"rgba(219,39,119,0.08)",title:"Cycle day "+info.dayOfCycle,text:"You're in the "+info.phase.replace(/[^\w\s]/gi,"").trim()+" right now."});
   area.innerHTML=cards.map(c=>`<div class="insight-card"><div class="insight-icon" style="background:${c.bg}">${c.icon}</div><div><div class="insight-title">${c.title}</div><div class="insight-text">${c.text}</div></div></div>`).join("");
 }
 
@@ -800,14 +800,10 @@ function renderCalendar(){
           if(isFutureCycle){type="predicted";lbl="~Period";fg="#f43f5e";bg="rgba(239,68,68,0.15)";}
           else{type="period";lbl="Period";fg="#dc2626";bg="#fef2f2";}
         }
-        // Ovulation
-        else if(date.toDateString()===ovDate.toDateString()){type="ovulation";lbl="Ovul.";fg="#7c3aed";bg="#f5f3ff";}
-        // Fertile window
+        else if(date.toDateString()===ovDate.toDateString()){type="ovulation";lbl="Egg Day";fg="#7c3aed";bg="#f5f3ff";}
         else if(date>=fertStart&&date<=fertEnd){type="fertile";lbl="Fertile";fg="#15803d";bg="#f0fdf4";}
-        // Follicular (from period end to fertile-5)
-        else if(d<ovDay-5){type="follicular";lbl="Follicle";fg="#1d4ed8";bg="#eff6ff";}
-        // Luteal (after ovulation to next period)
-        else{type="luteal";lbl="Luteal";fg="#92400e";bg="#fffbeb";}
+        else if(d<ovDay-5){type="follicular";lbl="Body Prep";fg="#1d4ed8";bg="#eff6ff";}
+        else{type="luteal";lbl="Rest";fg="#92400e";bg="#fffbeb";}
 
         typeMap[ds]={type,lbl,fg,bg};
       }
@@ -869,12 +865,12 @@ function openDayModal(date,dateStr,info,hasLog){
   document.getElementById("dayModalTitle").innerText=date.toLocaleDateString("en-UG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 
   const phaseExplain={
-    period:"You are on your period. Rest well, stay hydrated, and eat iron-rich foods like beans and meat. Cramps are normal.",
-    ovulation:"Your egg is released today — this is your MOST fertile day. Best day to conceive, or use protection if avoiding pregnancy.",
-    fertile:"You are in your fertile window. Sperm can survive up to 5 days. You can get pregnant on these days.",
-    follicular:"Your body is preparing for ovulation. Oestrogen is rising, energy is high. Good days for exercise and new activities.",
-    luteal:"After ovulation, progesterone rises. You may feel more tired or emotional near the end — this is PMS territory.",
-    predicted:"Your period is predicted to start around this day. Prepare pads/tampons and watch for early signs like cramps or mood changes.",
+    period:"You are on your period (monthly bleeding). This is normal. Rest well, drink warm water or tea, and eat foods like beans, meat, or greens to replace blood iron. Cramps and mood changes are common.",
+    ovulation:"Your body released an egg today — this is your MOST fertile day. If you want to get pregnant, today is the best day. If you don't want a baby, use protection today.",
+    fertile:"These are your baby-making days. The egg can be reached by sperm during this time. If you want a baby, now is the time to try. If not, use protection every day.",
+    follicular:"Your body is quietly preparing to release an egg. Your energy and mood are usually good during these days. Good time to exercise or start new things.",
+    luteal:"Your body is resting after releasing the egg. You may feel tired, bloated, moody, or have food cravings — this is very normal. Your period will come at the end of this phase.",
+    predicted:"Your period is expected to start around this day. Get pads or tampons ready. You may start feeling cramps or mood changes a day or two before.",
   };
 
   let html="";
@@ -912,7 +908,7 @@ function renderFutureCycles(){
     const np=new Date(cs);np.setDate(cs.getDate()+i*settings.cycleLen);
     const ov=new Date(cs);ov.setDate(cs.getDate()+i*settings.cycleLen+settings.cycleLen-14-1);
     const da=Math.floor((np-today)/86400000);
-    html+=`<div class="cycle-row"><div class="cycle-row-left"><h4>🩸 ${np.toLocaleDateString("en-UG",{day:"numeric",month:"long",year:"numeric"})}</h4><p>💜 Ovulation: ${ov.toLocaleDateString("en-UG",{day:"numeric",month:"short"})}</p></div><div class="cycle-badge">${da>0?"in "+da+"d":da===0?"Today":"Passed"}</div></div>`;
+    html+=`<div class="cycle-row"><div class="cycle-row-left"><h4>🩸 ${np.toLocaleDateString("en-UG",{day:"numeric",month:"long",year:"numeric"})}</h4><p>💜 Egg release: ${ov.toLocaleDateString("en-UG",{day:"numeric",month:"short"})}</p></div><div class="cycle-badge">${da>0?"in "+da+"d":da===0?"Today":"Passed"}</div></div>`;
   }
   area.innerHTML=html;
 }
@@ -984,7 +980,7 @@ function renderAnalytics(){
       const key=ds.toISOString().split("T")[0];
       if(logs[key]){if(logs[key].mood&&!chips.includes(logs[key].mood))chips.push(logs[key].mood);(logs[key].symptoms||[]).forEach(s=>{if(!chips.includes(s))chips.push(s);});}
     }
-    list.innerHTML+=`<div class="history-item"><h4 style="font-size:13px;font-weight:800;color:var(--dark);margin-bottom:6px;">🩸 Cycle ${hist.length-i} — ${start.toLocaleDateString("en-UG",{day:"numeric",month:"long",year:"numeric"})}</h4><p style="font-size:12px;font-weight:600;color:var(--muted);">Period: ${h.periodLen||settings.periodLen}d &nbsp;|&nbsp; Cycle: ${h.cycleLen}d<br>💜 Ovulation: ~${ov.toLocaleDateString("en-UG",{day:"numeric",month:"short"})}</p>${chips.length?`<div style="margin-top:8px;">${chips.slice(0,6).map(c=>`<span class="h-chip">${c}</span>`).join("")}</div>`:""}</div>`;
+    list.innerHTML+=`<div class="history-item"><h4 style="font-size:13px;font-weight:800;color:var(--dark);margin-bottom:6px;">🩸 Cycle ${hist.length-i} — ${start.toLocaleDateString("en-UG",{day:"numeric",month:"long",year:"numeric"})}</h4><p style="font-size:12px;font-weight:600;color:var(--muted);">Bleeding: ${h.periodLen||settings.periodLen} days &nbsp;|&nbsp; Cycle: ${h.cycleLen} days<br>💜 Egg release: ~${ov.toLocaleDateString("en-UG",{day:"numeric",month:"short"})}</p>${chips.length?`<div style="margin-top:8px;">${chips.slice(0,6).map(c=>`<span class="h-chip">${c}</span>`).join("")}</div>`:""}</div>`;
   });
 }
 
@@ -1072,17 +1068,17 @@ function scheduleNotifications(){
   if(info.dayOfCycle === 1) maybeFireOnce("period_start","🩸 Period Day 1","Logged: Period started today. Rest, stay hydrated, eat iron-rich foods.");
 
   // ── OVULATION REMINDERS ──
-  if(dOv === 2) maybeFireOnce("ovul_2d","💜 Ovulation in 2 Days","Your most fertile day is approaching in 2 days.");
-  if(dOv === 1) maybeFireOnce("ovul_1d","💜 Ovulation Tomorrow!",goal==="conceive"?"Tomorrow is your best day to conceive — be ready!":"Ovulation is tomorrow. High fertility day ahead.");
-  if(dOv === 0) maybeFireOnce("ovul_today","💜 Ovulation Day Today!",goal==="conceive"?"Today is your PEAK fertility day — best chance to conceive!":goal==="avoid"?"⚠️ High risk day — use protection today!":"You are ovulating today. Peak fertility.");
+  if(dOv === 2) maybeFireOnce("ovul_2d","💜 Egg Release Day in 2 Days","Your body will release an egg in 2 days. Your most fertile days are coming.");
+  if(dOv === 1) maybeFireOnce("ovul_1d","💜 Egg Release Day Tomorrow!",goal==="conceive"?"Tomorrow is your best day to try for a baby — be ready!":"Your body releases an egg tomorrow. High chance of pregnancy.");
+  if(dOv === 0) maybeFireOnce("ovul_today","💜 Egg Release Day Today!",goal==="conceive"?"Today is your MOST fertile day — best chance to get pregnant!":goal==="avoid"?"⚠️ High risk today — use protection!":"Your body is releasing an egg today.");
 
   // ── FERTILE WINDOW ──
-  if(dFert === 1) maybeFireOnce("fert_1d","🌱 Fertile Window Starts Tomorrow","Your fertile window begins tomorrow. "+( goal==="conceive"?"Great time to try.":goal==="avoid"?"Use protection for the next 7 days.":"Be aware of your fertility."));
-  if(dFert === 0) maybeFireOnce("fert_today","🌱 Fertile Window Starts Today","Your fertile window is now open. "+(goal==="conceive"?"Best days to conceive start now!":goal==="avoid"?"⚠️ Use protection — you are fertile.":"You are in your fertile window."));
+  if(dFert === 1) maybeFireOnce("fert_1d","🌱 Baby-Making Days Start Tomorrow","Your fertile days begin tomorrow. "+(goal==="conceive"?"Great time to try for a baby.":goal==="avoid"?"Use protection for the next 7 days.":"You can get pregnant on these days."));
+  if(dFert === 0) maybeFireOnce("fert_today","🌱 Baby-Making Days Start Today","Your fertile days are open now. "+(goal==="conceive"?"Best days to try for a baby start now!":goal==="avoid"?"⚠️ Use protection — you are fertile now.":"You can get pregnant starting today."));
 
   // ── LUTEAL / PMS ──
-  if(d === 7)  maybeFireOnce("pms_7d","🌙 PMS Watch – 7 Days to Period","You're entering the luteal phase. Watch for mood swings, bloating, or cravings.");
-  if(d === 5)  maybeFireOnce("pms_5d","🌙 PMS Alert","Period in 5 days. Cramps or mood swings may begin soon. Eat well and exercise lightly.");
+  if(d === 7)  maybeFireOnce("pms_7d","🌙 Period in 7 Days","Your period is coming in a week. You may start to feel moody, bloated or tired — this is normal.");
+  if(d === 5)  maybeFireOnce("pms_5d","🌙 Period in 5 Days","Your period is 5 days away. Cramps or mood changes may start soon. Eat well and rest.");
 
   // ── LOGGING REMINDER (if no log today) ──
   const hasLoggedToday = logs[todayStr] && (logs[todayStr].mood || logs[todayStr].flow || (logs[todayStr].symptoms && logs[todayStr].symptoms.length));
@@ -1104,11 +1100,11 @@ function renderPhaseBanner(info){
   if(!info){ banner.style.display="none"; return; }
 
   const configs = {
-    "🩸 Menstrual Phase":   { bg:"linear-gradient(135deg,#ef4444,#f97316)", icon:"🩸", badge:"Day "+info.dayOfCycle, sub:"Rest · Stay hydrated · Iron-rich foods" },
-    "🌼 Follicular Phase":  { bg:"linear-gradient(135deg,#3b82f6,#06b6d4)", icon:"🌼", badge:"Day "+info.dayOfCycle, sub:"Energy rising · Great for new activities" },
-    "🌱 Fertile Window":    { bg:"linear-gradient(135deg,#22c55e,#10b981)", icon:"🌱", badge:"Fertile Now", sub: settings.goal==="conceive"?"Best days to conceive!":settings.goal==="avoid"?"⚠️ Use protection":"High fertility window" },
-    "💜 Ovulation Day":     { bg:"linear-gradient(135deg,#a855f7,#ec4899)", icon:"💜", badge:"Peak Day!", sub: settings.goal==="conceive"?"Your BEST day to conceive!":settings.goal==="avoid"?"⚠️ Highest risk — use protection":"Peak fertility today" },
-    "🌙 Luteal Phase":      { bg:"linear-gradient(135deg,#f59e0b,#f97316)", icon:"🌙", badge:"Day "+info.dayOfCycle, sub:"Period in "+info.daysToNext+" days · Watch for PMS" },
+    "🩸 Period Days":       { bg:"linear-gradient(135deg,#ef4444,#f97316)", icon:"🩸", badge:"Day "+info.dayOfCycle, sub:"Rest · Warm water · Eat iron-rich foods" },
+    "🌼 Body Preparing":    { bg:"linear-gradient(135deg,#3b82f6,#06b6d4)", icon:"🌼", badge:"Day "+info.dayOfCycle, sub:"Energy is good · Great days to be active" },
+    "🌱 Baby-Making Days":  { bg:"linear-gradient(135deg,#22c55e,#10b981)", icon:"🌱", badge:"Fertile Now", sub: settings.goal==="conceive"?"Best days to try for a baby!":settings.goal==="avoid"?"⚠️ Use protection — you can get pregnant":"You can get pregnant on these days" },
+    "💜 Egg Release Day":   { bg:"linear-gradient(135deg,#a855f7,#ec4899)", icon:"💜", badge:"Most Fertile!", sub: settings.goal==="conceive"?"Your BEST day to try for a baby!":settings.goal==="avoid"?"⚠️ Highest risk — use protection today":"Your body released an egg today" },
+    "🌙 Resting Phase":     { bg:"linear-gradient(135deg,#f59e0b,#f97316)", icon:"🌙", badge:"Day "+info.dayOfCycle, sub:"Period in "+info.daysToNext+" days · Mood swings are normal" },
   };
 
   const cfg = configs[info.phase] || { bg:"linear-gradient(135deg,var(--pink),var(--pink2))", icon:"🌸", badge:"Day "+info.dayOfCycle, sub:"Tracking your cycle" };
