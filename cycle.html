@@ -811,14 +811,14 @@ function renderCalendar(){
           else{type="period";lbl="Period";fg="#dc2626";bg="#fef2f2";}
         }
         else if(date.toDateString()===ovDate.toDateString()){type="ovulation";lbl="Egg Day";fg="#7c3aed";bg="#f5f3ff";}
-        else if(date>=fertStart&&date<=fertEnd){type="fertile";lbl="Fertile";fg="#15803d";bg="#f0fdf4";}
+        else if(date>=fertStart&&date<=fertEnd){type="fertile";lbl="Baby-Making";fg="#15803d";bg="#f0fdf4";}
         // Safe days: early days (period just ended, far from fertile window)
         else if(d<ovDay-7){type="safe";lbl="Safe";fg="#0f766e";bg="#f0fdfa";}
         // Body preparing (between safe days and fertile window)
         else if(d<ovDay-5){type="follicular";lbl="Body Prep";fg="#1d4ed8";bg="#eff6ff";}
         // Safe days: late resting phase (7+ days after egg release, period not imminent)
         else if(d>ovDay+6&&settings.cycleLen-d>3){type="safe";lbl="Safe";fg="#0f766e";bg="#f0fdfa";}
-        else{type="luteal";lbl="Rest";fg="#92400e";bg="#fffbeb";}
+        else{type="luteal";lbl="Resting";fg="#92400e";bg="#fffbeb";}
 
         typeMap[ds]={type,lbl,fg,bg};
       }

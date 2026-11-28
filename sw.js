@@ -1,4 +1,4 @@
-const CACHE_NAME = "lab-app-v8";
+const CACHE_NAME = "lab-app-v9";
 const BASE = self.registration.scope.replace(/\/$/, "");
 
 const urlsToCache = [
