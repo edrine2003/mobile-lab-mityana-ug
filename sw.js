@@ -1,5 +1,5 @@
-const CACHE_NAME = "lab-app-v6";
-const BASE = "/mobile-lab-mityana-ug";
+const CACHE_NAME = "lab-app-v7";
+const BASE = self.registration.scope.replace(/\/$/, "");
 
 const urlsToCache = [
   BASE + "/",

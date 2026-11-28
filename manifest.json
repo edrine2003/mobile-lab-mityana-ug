@@ -2,8 +2,8 @@
   "name": "Mobile Lab Mityana",
   "short_name": "Lab App",
   "description": "Book mobile lab tests in Mityana, Uganda",
-  "start_url": "/mobile-lab-mityana-ug/dashboard.html",
-  "scope": "/mobile-lab-mityana-ug/",
+  "start_url": "dashboard.html",
+  "scope": ".",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#0ea5e9",
@@ -21,25 +21,25 @@
     {
       "name": "Order Test",
       "short_name": "Order",
-      "url": "/mobile-lab-mityana-ug/index.html",
+      "url": "index.html",
       "description": "Book a lab test"
     },
     {
       "name": "My Results",
       "short_name": "Results",
-      "url": "/mobile-lab-mityana-ug/inbox.html",
+      "url": "inbox.html",
       "description": "View lab results"
     },
     {
       "name": "Dashboard",
       "short_name": "Home",
-      "url": "/mobile-lab-mityana-ug/dashboard.html",
+      "url": "dashboard.html",
       "description": "Go to dashboard"
     },
     {
       "name": "Chat Doctor",
       "short_name": "Chat",
-      "url": "/mobile-lab-mityana-ug/chat.html",
+      "url": "chat.html",
       "description": "Chat with the doctor"
     }
   ]
