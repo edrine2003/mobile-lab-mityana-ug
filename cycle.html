@@ -273,22 +273,47 @@ select.settings-select:focus{border-color:var(--pink);}
 .notif-banner p{font-size:11px;font-weight:700;color:rgba(255,255,255,0.85);}
 .notif-banner-btn{background:rgba(255,255,255,0.22);color:#fff;border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:900;cursor:pointer;font-family:'Nunito',Arial,sans-serif;white-space:nowrap;}
 
-/* NOTIF HISTORY PANEL */
-.notif-panel{background:#fff;border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,0.06);border:1px solid var(--border);}
-.notif-panel-title{font-size:13px;font-weight:900;color:var(--dark);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
-.notif-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid rgba(219,39,119,0.07);}
-.notif-item:last-child{border-bottom:none;}
-.notif-item-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
-.notif-item-body{flex:1;}
-.notif-item-title{font-size:12px;font-weight:800;color:var(--dark);}
-.notif-item-sub{font-size:11px;font-weight:600;color:var(--muted);margin-top:1px;}
-.notif-item-time{font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap;}
+/* CALL LAB FLOATING BUTTON */
+.call-fab{position:fixed;bottom:80px;right:16px;z-index:150;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:999px;padding:13px 18px;font-size:14px;font-weight:900;cursor:pointer;font-family:'Nunito',Arial,sans-serif;box-shadow:0 6px 24px rgba(34,197,94,0.45);display:flex;align-items:center;gap:8px;transition:all 0.2s;text-decoration:none;}
+.call-fab:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(34,197,94,0.5);}
+.call-fab-icon{font-size:18px;}
+
+/* MISSED PERIOD ALERT */
+.alert-banner{border-radius:18px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(0,0,0,0.1);}
+.alert-banner-icon{font-size:26px;flex-shrink:0;}
+.alert-banner-body{flex:1;}
+.alert-banner-title{font-size:14px;font-weight:900;margin-bottom:3px;}
+.alert-banner-sub{font-size:12px;font-weight:700;line-height:1.5;}
+.alert-banner-btn{border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:900;cursor:pointer;font-family:'Nunito',Arial,sans-serif;white-space:nowrap;}
+
+/* PERIOD END BUTTON (home, shown during period) */
+.period-end-btn{width:100%;padding:14px;border:2px solid #ef4444;border-radius:18px;background:rgba(239,68,68,0.06);color:#dc2626;font-size:14px;font-weight:900;cursor:pointer;font-family:'Nunito',Arial,sans-serif;margin-bottom:12px;display:none;}
+.period-end-btn:hover{background:rgba(239,68,68,0.12);}
+
+/* CYCLE SUMMARY CARD */
+.cycle-summary{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1.5px solid #86efac;border-radius:20px;padding:16px;margin-bottom:14px;display:none;}
+.cycle-summary-title{font-size:13px;font-weight:900;color:#15803d;margin-bottom:10px;}
+.cycle-summary-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.cs-item{text-align:center;}
+.cs-val{font-size:18px;font-weight:900;color:#15803d;}
+.cs-lbl{font-size:10px;font-weight:700;color:#16a34a;margin-top:2px;}
+
+/* HEALTH LINKS */
+.health-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.health-link-card{background:#fff;border-radius:18px;padding:14px 12px;text-align:center;cursor:pointer;border:1.5px solid var(--border);box-shadow:0 3px 12px rgba(0,0,0,0.06);text-decoration:none;display:block;transition:transform 0.15s;}
+.health-link-card:hover{transform:translateY(-2px);}
+.health-link-icon{font-size:28px;margin-bottom:6px;}
+.health-link-title{font-size:12px;font-weight:900;color:var(--dark);}
+.health-link-sub{font-size:11px;font-weight:600;color:var(--muted);margin-top:2px;}
 </style>
 </head>
 <body>
 <div class="toast" id="toast"></div>
 
-<!-- TOPBAR -->
+<!-- CALL LAB FLOATING BUTTON -->
+<a class="call-fab" href="tel:+256750992939">
+  <span class="call-fab-icon">📞</span> Call Lab
+</a>
 <div class="topbar">
   <h1>🌸 Cycle Tracker</h1>
   <div class="topbar-right">
@@ -353,7 +378,21 @@ select.settings-select:focus{border-color:var(--pink);}
   </div>
 
   <button class="log-btn" onclick="logPeriodToday()">🩸 Period Started Today</button>
+  <button class="period-end-btn" id="periodEndBtn" onclick="markPeriodEndedHome()">🛑 My Period Has Ended — Mark It Done</button>
   <button class="log-btn secondary" onclick="showPage('log')">📝 Log Symptoms & Mood</button>
+
+  <!-- MISSED PERIOD / PREGNANCY ALERT -->
+  <div id="alertBanner" style="display:none;"></div>
+
+  <!-- CYCLE SUMMARY (shown after period ends) -->
+  <div class="cycle-summary" id="cycleSummary">
+    <div class="cycle-summary-title">✅ Last Cycle Summary</div>
+    <div class="cycle-summary-grid">
+      <div class="cs-item"><div class="cs-val" id="csLen">—</div><div class="cs-lbl">Cycle Length</div></div>
+      <div class="cs-item"><div class="cs-val" id="csPeriod">—</div><div class="cs-lbl">Bleeding Days</div></div>
+      <div class="cs-item"><div class="cs-val" id="csAvg">—</div><div class="cs-lbl">Your Average</div></div>
+    </div>
+  </div>
 
   <!-- NOTIFICATION HISTORY -->
   <div class="notif-panel" id="notifHistoryPanel" style="display:none;">
@@ -365,6 +404,31 @@ select.settings-select:focus{border-color:var(--pink);}
   </div>
 
   <div id="insightsArea"></div>
+
+  <!-- HEALTH QUICK LINKS -->
+  <div class="section-title" style="margin-top:4px;">🌸 Women's Health</div>
+  <div class="health-links">
+    <a class="health-link-card" href="fertility.html">
+      <div class="health-link-icon">🌱</div>
+      <div class="health-link-title">Fertility Guide</div>
+      <div class="health-link-sub">Tips to get pregnant</div>
+    </a>
+    <a class="health-link-card" href="pregnancy.html">
+      <div class="health-link-icon">🤰</div>
+      <div class="health-link-title">Pregnancy Info</div>
+      <div class="health-link-sub">Week by week guide</div>
+    </a>
+    <a class="health-link-card" href="chat.html">
+      <div class="health-link-icon">💬</div>
+      <div class="health-link-title">Ask the Doctor</div>
+      <div class="health-link-sub">Chat now — it's free</div>
+    </a>
+    <a class="health-link-card" href="index.html">
+      <div class="health-link-icon">🧪</div>
+      <div class="health-link-title">Order Lab Test</div>
+      <div class="health-link-sub">Book from home</div>
+    </a>
+  </div>
 </div>
 
 <!-- CALENDAR PAGE -->
@@ -698,6 +762,9 @@ function refreshHome(){
     document.getElementById("insightsArea").innerHTML="";
     document.getElementById("phaseBanner").style.display="none";
     document.getElementById("eventPills").style.display="none";
+    document.getElementById("periodEndBtn").style.display="none";
+    document.getElementById("cycleSummary").style.display="none";
+    document.getElementById("alertBanner").style.display="none";
     return;
   }
   const C=2*Math.PI*81;
@@ -716,9 +783,21 @@ function refreshHome(){
   document.getElementById("statPeriodIn").innerText=info.daysToNext<=0?"Today":info.daysToNext+"d";
   document.getElementById("statFertileIn").innerText=info.daysToFert<0?"Now":info.daysToFert===0?"Today":info.daysToFert+"d";
   document.getElementById("statOvulIn").innerText=info.daysToOvul<0?"Past":info.daysToOvul===0?"Today":info.daysToOvul+"d";
+
+  // Show "Mark Period Ended" button only during period days
+  const periodEndBtn = document.getElementById("periodEndBtn");
+  if(info.dayOfCycle <= settings.periodLen + 2){
+    periodEndBtn.style.display = "block";
+  } else {
+    periodEndBtn.style.display = "none";
+  }
+
   renderInsights(info);
   renderPhaseBanner(info);
   renderEventPills(info);
+  renderMissedPeriodAlert(info);
+  renderCycleSummary();
+  schedulePeriodDayReminders(info);
   scheduleNotifications();
 }
 
@@ -1061,12 +1140,11 @@ function scheduleNotifications(){
   const lastFired = JSON.parse(localStorage.getItem("notif_fired")||"{}");
 
   // Helper — fire once per day per tag
-  function maybeFireOnce(tag, title, body){
+  function maybeFireOnceLocal(tag, title, body){
     const key = tag + "_" + todayStr;
     if(lastFired[key]) return;
     lastFired[key] = true;
     localStorage.setItem("notif_fired", JSON.stringify(lastFired));
-    // Small delay so it feels like a real push
     const delay = Math.floor(Math.random() * 3000) + 1000;
     setTimeout(()=>fireNotif(title, body, tag), delay);
   }
@@ -1077,31 +1155,31 @@ function scheduleNotifications(){
   const goal = settings.goal;
 
   // ── PERIOD REMINDERS ──
-  if(d === 3)  maybeFireOnce("period_3d","🩸 Period in 3 Days","Your period is expected in 3 days. Stock up on pads or tampons.");
-  if(d === 2)  maybeFireOnce("period_2d","🩸 Period in 2 Days","Your period is coming in 2 days. Watch for cramps or mood changes.");
-  if(d === 1)  maybeFireOnce("period_1d","🩸 Period Tomorrow!","Your period is expected tomorrow. Be prepared and rest well.");
-  if(d === 0)  maybeFireOnce("period_today","🩸 Period Expected Today","Your period may start today. Log it when it begins.");
-  if(info.dayOfCycle === 1) maybeFireOnce("period_start","🩸 Period Day 1","Logged: Period started today. Rest, stay hydrated, eat iron-rich foods.");
+  if(d === 3)  maybeFireOnceLocal("period_3d","🩸 Period in 3 Days","Your period is expected in 3 days. Stock up on pads or tampons.");
+  if(d === 2)  maybeFireOnceLocal("period_2d","🩸 Period in 2 Days","Your period is coming in 2 days. Watch for cramps or mood changes.");
+  if(d === 1)  maybeFireOnceLocal("period_1d","🩸 Period Tomorrow!","Your period is expected tomorrow. Be prepared and rest well.");
+  if(d === 0)  maybeFireOnceLocal("period_today","🩸 Period Expected Today","Your period may start today. Log it when it begins.");
+  if(info.dayOfCycle === 1) maybeFireOnceLocal("period_start","🩸 Period Day 1","Logged: Period started today. Rest, stay hydrated, eat iron-rich foods.");
 
   // ── OVULATION REMINDERS ──
-  if(dOv === 2) maybeFireOnce("ovul_2d","💜 Egg Release Day in 2 Days","Your body will release an egg in 2 days. Your most fertile days are coming.");
-  if(dOv === 1) maybeFireOnce("ovul_1d","💜 Egg Release Day Tomorrow!",goal==="conceive"?"Tomorrow is your best day to try for a baby — be ready!":"Your body releases an egg tomorrow. High chance of pregnancy.");
-  if(dOv === 0) maybeFireOnce("ovul_today","💜 Egg Release Day Today!",goal==="conceive"?"Today is your MOST fertile day — best chance to get pregnant!":goal==="avoid"?"⚠️ High risk today — use protection!":"Your body is releasing an egg today.");
+  if(dOv === 2) maybeFireOnceLocal("ovul_2d","💜 Egg Release Day in 2 Days","Your body will release an egg in 2 days. Your most fertile days are coming.");
+  if(dOv === 1) maybeFireOnceLocal("ovul_1d","💜 Egg Release Day Tomorrow!",goal==="conceive"?"Tomorrow is your best day to try for a baby — be ready!":"Your body releases an egg tomorrow. High chance of pregnancy.");
+  if(dOv === 0) maybeFireOnceLocal("ovul_today","💜 Egg Release Day Today!",goal==="conceive"?"Today is your MOST fertile day — best chance to get pregnant!":goal==="avoid"?"⚠️ High risk today — use protection!":"Your body is releasing an egg today.");
 
   // ── FERTILE WINDOW ──
-  if(dFert === 1) maybeFireOnce("fert_1d","🌱 Baby-Making Days Start Tomorrow","Your fertile days begin tomorrow. "+(goal==="conceive"?"Great time to try for a baby.":goal==="avoid"?"Use protection for the next 7 days.":"You can get pregnant on these days."));
-  if(dFert === 0) maybeFireOnce("fert_today","🌱 Baby-Making Days Start Today","Your fertile days are open now. "+(goal==="conceive"?"Best days to try for a baby start now!":goal==="avoid"?"⚠️ Use protection — you are fertile now.":"You can get pregnant starting today."));
+  if(dFert === 1) maybeFireOnceLocal("fert_1d","🌱 Baby-Making Days Start Tomorrow","Your fertile days begin tomorrow. "+(goal==="conceive"?"Great time to try for a baby.":goal==="avoid"?"Use protection for the next 7 days.":"You can get pregnant on these days."));
+  if(dFert === 0) maybeFireOnceLocal("fert_today","🌱 Baby-Making Days Start Today","Your fertile days are open now. "+(goal==="conceive"?"Best days to try for a baby start now!":goal==="avoid"?"⚠️ Use protection — you are fertile now.":"You can get pregnant starting today."));
 
   // ── LUTEAL / PMS ──
-  if(d === 7)  maybeFireOnce("pms_7d","🌙 Period in 7 Days","Your period is coming in a week. You may start to feel moody, bloated or tired — this is normal.");
-  if(d === 5)  maybeFireOnce("pms_5d","🌙 Period in 5 Days","Your period is 5 days away. Cramps or mood changes may start soon. Eat well and rest.");
+  if(d === 7)  maybeFireOnceLocal("pms_7d","🌙 Period in 7 Days","Your period is coming in a week. You may start to feel moody, bloated or tired — this is normal.");
+  if(d === 5)  maybeFireOnceLocal("pms_5d","🌙 Period in 5 Days","Your period is 5 days away. Cramps or mood changes may start soon. Eat well and rest.");
 
   // ── LOGGING REMINDER (if no log today) ──
   const hasLoggedToday = logs[todayStr] && (logs[todayStr].mood || logs[todayStr].flow || (logs[todayStr].symptoms && logs[todayStr].symptoms.length));
   if(!hasLoggedToday){
     // Fire reminder only if past 10am
     const hour = new Date().getHours();
-    if(hour >= 10) maybeFireOnce("log_reminder","📝 Log Your Day","Don't forget to log your mood and symptoms today in the Cycle Tracker.");
+    if(hour >= 10) maybeFireOnceLocal("log_reminder","📝 Log Your Day","Don't forget to log your mood and symptoms today in the Cycle Tracker.");
   }
 }
 
@@ -1251,10 +1329,145 @@ function checkNotifBanner(){
   }
 }
 
+// ── PERIOD END FROM HOME ──
+function markPeriodEndedHome(){
+  const today=new Date();
+  const dateStr=today.toISOString().split("T")[0];
+  if(!logs[dateStr]) logs[dateStr]={};
+  logs[dateStr].periodEnded=true;
+  logs[dateStr].flow="None";
+  saveData();
+  renderCalendar();
+  renderCycleSummary();
+  document.getElementById("periodEndBtn").style.display="none";
+  showToast("✅ Period ended — logged!");
+}
+
+// ── CYCLE LENGTH LEARNING ──
+// After 2+ logged periods, auto-update cycle length from real data
+function learnCycleLength(){
+  if(cycleHistory.length < 2) return;
+  const sorted = [...cycleHistory].sort((a,b)=>new Date(a.start)-new Date(b.start));
+  const gaps = [];
+  for(let i=1;i<Math.min(sorted.length,6);i++){
+    const diff = Math.round((new Date(sorted[i].start)-new Date(sorted[i-1].start))/86400000);
+    if(diff>=18&&diff<=45) gaps.push(diff);
+  }
+  if(gaps.length < 1) return;
+  const avg = Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length);
+  if(avg !== settings.cycleLen){
+    settings.cycleLen = avg;
+    // Update history entries with learned length
+    cycleHistory.forEach(h=>{ h.cycleLen = avg; });
+    saveData();
+    showToast("📊 Cycle length updated to "+avg+" days from your history");
+  }
+}
+
+// ── MISSED PERIOD ALERT ──
+function renderMissedPeriodAlert(info){
+  const banner = document.getElementById("alertBanner");
+  const daysLate = -(info.daysToNext); // positive = overdue
+
+  if(daysLate >= 10 && settings.goal === "conceive"){
+    // Pregnancy suspicion
+    banner.style.display = "block";
+    banner.innerHTML = `
+      <div class="alert-banner" style="background:linear-gradient(135deg,#fdf2f8,#fce7f3);border:1.5px solid #f9a8d4;">
+        <div class="alert-banner-icon">🤰</div>
+        <div class="alert-banner-body">
+          <div class="alert-banner-title" style="color:#be185d;">Your period is ${daysLate} days late</div>
+          <div class="alert-banner-sub" style="color:#9d174d;">You are trying to get pregnant — this could be a good sign! Consider taking a pregnancy test or visiting the lab.</div>
+        </div>
+      </div>
+      <a href="index.html" style="display:block;text-align:center;margin-bottom:12px;padding:12px;background:linear-gradient(135deg,#db2777,#ec4899);color:#fff;border-radius:16px;font-size:14px;font-weight:900;text-decoration:none;">🧪 Book a Pregnancy Test</a>`;
+    maybeFireOnce("preg_suspect","🤰 Period "+daysLate+" Days Late","You are trying to get pregnant and your period is late. Consider taking a pregnancy test.");
+  } else if(daysLate >= 7){
+    // Late period warning
+    banner.style.display = "block";
+    banner.innerHTML = `
+      <div class="alert-banner" style="background:rgba(245,158,11,0.08);border:1.5px solid rgba(245,158,11,0.3);">
+        <div class="alert-banner-icon">⚠️</div>
+        <div class="alert-banner-body">
+          <div class="alert-banner-title" style="color:#92400e;">Your period is ${daysLate} days late</div>
+          <div class="alert-banner-sub" style="color:#78350f;">This can happen from stress, illness, or weight changes. If it continues, speak to a doctor or call the lab.</div>
+        </div>
+      </div>`;
+    maybeFireOnce("late_period","⚠️ Period "+daysLate+" Days Late","Your period is "+daysLate+" days late. If you are concerned, call the lab or chat with the doctor.");
+  } else if(daysLate >= 5){
+    banner.style.display = "block";
+    banner.innerHTML = `
+      <div class="alert-banner" style="background:rgba(219,39,119,0.06);border:1.5px solid rgba(219,39,119,0.2);">
+        <div class="alert-banner-icon">📅</div>
+        <div class="alert-banner-body">
+          <div class="alert-banner-title" style="color:#be185d;">Period is ${daysLate} days late</div>
+          <div class="alert-banner-sub" style="color:#9d174d;">It may start soon. Log it when it arrives so your predictions stay accurate.</div>
+        </div>
+      </div>`;
+  } else {
+    banner.style.display = "none";
+  }
+}
+
+// ── CYCLE SUMMARY ──
+function renderCycleSummary(){
+  const summary = document.getElementById("cycleSummary");
+  if(cycleHistory.length < 2){ summary.style.display="none"; return; }
+
+  const sorted = [...cycleHistory].sort((a,b)=>new Date(b.start)-new Date(a.start));
+  const latest = sorted[0];
+  const prev   = sorted[1];
+  const len = Math.round((new Date(latest.start)-new Date(prev.start))/86400000);
+
+  if(len < 15 || len > 50){ summary.style.display="none"; return; }
+
+  const all = [];
+  for(let i=1;i<sorted.length;i++){
+    const d=Math.round((new Date(sorted[i-1].start)-new Date(sorted[i].start))/86400000);
+    if(d>=15&&d<=50) all.push(d);
+  }
+  const avg = all.length ? Math.round(all.reduce((a,b)=>a+b,0)/all.length) : len;
+
+  summary.style.display = "block";
+  document.getElementById("csLen").innerText = len+"d";
+  document.getElementById("csPeriod").innerText = (latest.periodLen||settings.periodLen)+"d";
+  document.getElementById("csAvg").innerText = avg+"d";
+}
+
+// ── PERIOD REMINDERS DURING PERIOD ──
+function schedulePeriodDayReminders(info){
+  if(info.dayOfCycle > settings.periodLen) return;
+  const todayStr = new Date().toISOString().split("T")[0];
+  const lastFired = JSON.parse(localStorage.getItem("notif_fired")||"{}");
+  function maybeOnce(tag,title,body){
+    const key=tag+"_"+todayStr;
+    if(lastFired[key]) return;
+    lastFired[key]=true;
+    localStorage.setItem("notif_fired",JSON.stringify(lastFired));
+    setTimeout(()=>fireNotif(title,body,tag),2000);
+  }
+  if(info.dayOfCycle===1) maybeOnce("period_day1_care","🩸 Period Day 1 — Take Care","Rest today, drink warm water, and eat iron-rich foods like beans or meat. 💪");
+  if(info.dayOfCycle===2) maybeOnce("period_day2_care","🩸 Period Day 2","Stay hydrated. Light walking can help with cramps. You're doing great! 🌸");
+  if(info.dayOfCycle===3) maybeOnce("period_day3_care","🩸 Period Day 3","Usually the heaviest day is passing. Keep resting and eating well.");
+}
+
+// ── HELPER: maybeFireOnce available globally ──
+function maybeFireOnce(tag,title,body){
+  if(!("Notification" in window)||Notification.permission!=="granted") return;
+  const todayStr=new Date().toISOString().split("T")[0];
+  const lastFired=JSON.parse(localStorage.getItem("notif_fired")||"{}");
+  const key=tag+"_"+todayStr;
+  if(lastFired[key]) return;
+  lastFired[key]=true;
+  localStorage.setItem("notif_fired",JSON.stringify(lastFired));
+  setTimeout(()=>fireNotif(title,body,tag),1500);
+}
+
 // ── BOOT ──
 window.onload = () => {
   checkNotifBanner();
   renderNotifHistory();
+  learnCycleLength();
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 };
 
