@@ -1,4 +1,5 @@
 {
+  "id": "/mobile-lab-mityana-ug/",
   "name": "Mobile Lab Mityana",
   "short_name": "Mobile Lab",
   "description": "Book mobile lab tests in Mityana, Uganda. Get results, chat with a doctor, track your cycle.",
@@ -10,6 +11,8 @@
   "orientation": "portrait-primary",
   "lang": "en",
   "categories": ["health", "medical"],
+  "prefer_related_applications": false,
+  "related_applications": [],
   "icons": [
     {
       "src": "icon-192.png",
@@ -69,9 +72,10 @@
   "screenshots": [
     {
       "src": "lab-bg.jpg",
-      "sizes": "800x600",
+      "sizes": "810x1080",
       "type": "image/jpeg",
-      "label": "Mobile Lab Mityana Dashboard"
+      "form_factor": "narrow",
+      "label": "Mobile Lab Mityana – Book lab tests from home"
     }
   ]
 }
