@@ -798,7 +798,7 @@ function refreshHome(){
   renderMissedPeriodAlert(info);
   renderCycleSummary();
   schedulePeriodDayReminders(info);
-  scheduleNotifications();
+  runNotifications(); // only fires once per session
 }
 
 function renderInsights(info){
@@ -1102,17 +1102,24 @@ async function requestNotifPermission(){
   document.getElementById("notifPermBanner").style.display = "none";
   if(result === "granted"){
     showToast("🔔 Reminders enabled!");
-    scheduleNotifications();
     logNotifHistory("🔔 Reminders enabled","You'll now get cycle alerts","#22c55e");
+    runNotifications();
   } else {
-    showToast("Notifications blocked. Enable in browser settings.");
+    // Show a helpful message instead of just failing silently
+    document.getElementById("notifPermBanner").style.display = "flex";
+    document.getElementById("notifPermBanner").innerHTML = `
+      <div style="font-size:24px;">🔕</div>
+      <div class="notif-banner-text">
+        <h4>Notifications are blocked</h4>
+        <p>Go to your browser settings → Site settings → Notifications → Allow this site</p>
+      </div>`;
+    showToast("⚠️ Blocked — enable in browser settings");
   }
 }
 
 // ── 2. FIRE A NOTIFICATION ──
 function fireNotif(title, body, tag){
   if(!("Notification" in window) || Notification.permission !== "granted") return;
-  // Use service worker if available for better mobile support
   if(navigator.serviceWorker && navigator.serviceWorker.controller){
     navigator.serviceWorker.ready.then(reg=>{
       reg.showNotification(title,{
@@ -1127,7 +1134,15 @@ function fireNotif(title, body, tag){
   logNotifHistory(title, body, "#db2777");
 }
 
-// ── 3. SCHEDULE ALL SMART NOTIFICATIONS ──
+// ── 3. CORE NOTIFICATION LOGIC (runs once per app open, not on every page nav) ──
+let notificationsRan = false;
+function runNotifications(){
+  if(notificationsRan) return; // only run once per session
+  notificationsRan = true;
+  scheduleNotifications();
+}
+
+// ── 4. SCHEDULE ALL SMART NOTIFICATIONS ──
 function scheduleNotifications(){
   if(!lastPeriodDate) return;
   if(!("Notification" in window) || Notification.permission !== "granted") return;
@@ -1139,14 +1154,15 @@ function scheduleNotifications(){
   const todayStr = today.toISOString().split("T")[0];
   const lastFired = JSON.parse(localStorage.getItem("notif_fired")||"{}");
 
-  // Helper — fire once per day per tag
+  // Helper — fire once per day per tag, with staggered delays so they don't all fire at once
+  let delayStep = 0;
   function maybeFireOnceLocal(tag, title, body){
     const key = tag + "_" + todayStr;
     if(lastFired[key]) return;
     lastFired[key] = true;
     localStorage.setItem("notif_fired", JSON.stringify(lastFired));
-    const delay = Math.floor(Math.random() * 3000) + 1000;
-    setTimeout(()=>fireNotif(title, body, tag), delay);
+    delayStep += 1;
+    setTimeout(()=>fireNotif(title, body, tag), delayStep * 2500);
   }
 
   const d = info.daysToNext;
@@ -1437,18 +1453,19 @@ function renderCycleSummary(){
 // ── PERIOD REMINDERS DURING PERIOD ──
 function schedulePeriodDayReminders(info){
   if(info.dayOfCycle > settings.periodLen) return;
+  if(!("Notification" in window)||Notification.permission!=="granted") return;
   const todayStr = new Date().toISOString().split("T")[0];
   const lastFired = JSON.parse(localStorage.getItem("notif_fired")||"{}");
-  function maybeOnce(tag,title,body){
+  function once(tag,title,body,delay){
     const key=tag+"_"+todayStr;
     if(lastFired[key]) return;
     lastFired[key]=true;
     localStorage.setItem("notif_fired",JSON.stringify(lastFired));
-    setTimeout(()=>fireNotif(title,body,tag),2000);
+    setTimeout(()=>fireNotif(title,body,tag),delay);
   }
-  if(info.dayOfCycle===1) maybeOnce("period_day1_care","🩸 Period Day 1 — Take Care","Rest today, drink warm water, and eat iron-rich foods like beans or meat. 💪");
-  if(info.dayOfCycle===2) maybeOnce("period_day2_care","🩸 Period Day 2","Stay hydrated. Light walking can help with cramps. You're doing great! 🌸");
-  if(info.dayOfCycle===3) maybeOnce("period_day3_care","🩸 Period Day 3","Usually the heaviest day is passing. Keep resting and eating well.");
+  if(info.dayOfCycle===1) once("period_day1_care","🩸 Period Day 1 — Take Care","Rest today, drink warm water, and eat iron-rich foods like beans or meat. 💪", 4000);
+  if(info.dayOfCycle===2) once("period_day2_care","🩸 Period Day 2","Stay hydrated. Light walking can help with cramps. You're doing great! 🌸", 4000);
+  if(info.dayOfCycle===3) once("period_day3_care","🩸 Period Day 3","Usually the heaviest day is passing. Keep resting and eating well.", 4000);
 }
 
 // ── HELPER: maybeFireOnce available globally ──
@@ -1460,7 +1477,7 @@ function maybeFireOnce(tag,title,body){
   if(lastFired[key]) return;
   lastFired[key]=true;
   localStorage.setItem("notif_fired",JSON.stringify(lastFired));
-  setTimeout(()=>fireNotif(title,body,tag),1500);
+  setTimeout(()=>fireNotif(title,body,tag), 3000);
 }
 
 // ── BOOT ──
@@ -1469,6 +1486,8 @@ window.onload = () => {
   renderNotifHistory();
   learnCycleLength();
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+  // Run notifications after a short delay to let data load first
+  setTimeout(runNotifications, 2000);
 };
 
 </script>
