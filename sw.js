@@ -1,4 +1,4 @@
-const CACHE_NAME = "lab-app-v11";
+const CACHE_NAME = "lab-app-v12";
 const BASE = self.registration.scope.replace(/\/$/, "");
 
 const urlsToCache = [
@@ -24,7 +24,8 @@ const urlsToCache = [
   BASE + "/receipt.html",
   BASE + "/offline.html",
   BASE + "/manifest.json",
-  BASE + "/icon-192.png"
+  BASE + "/icon-192.png",
+  BASE + "/icon-512.png"
 ];
 
 // ── INSTALL ──
